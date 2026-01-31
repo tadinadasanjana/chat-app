@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connectify</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Connectify</p>
+          <h1>Realtime Room Chat</h1>
+          <p class="subtitle">
+            Join a room, say hello, and see everyone online in real time.
+          </p>
+        </div>
+        <div class="join-card">
+          <h2>Join a Room</h2>
+          <form id="join-form">
+            <label>
+              Username
+              <input type="text" id="username" placeholder="e.g. Maya" required />
+            </label>
+            <label>
+              Room
+              <input type="text" id="room" placeholder="e.g. general" required />
+            </label>
+            <button type="submit">Enter Chat</button>
+            <p class="error" id="join-error"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="chat hidden" id="chat-section">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Room</p>
+            <h2 id="room-name">general</h2>
+          </div>
+          <button class="ghost" id="leave-room">Leave</button>
+        </header>
+
+        <div class="chat-body">
+          <aside class="sidebar">
+            <h3>Online</h3>
+            <ul id="user-list"></ul>
+          </aside>
+
+          <div class="messages" id="messages"></div>
+        </div>
+
+        <form class="message-form" id="message-form">
+          <input
+            type="text"
+            id="message-input"
+            placeholder="Type your message"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
